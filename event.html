@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaghavEvents | Premium Rock Festival 2025</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --RJ-gold: #c5a059;
+            --RJ-gold-light: #e2c28a;
+            --RJ-bg-depth: #0a0a0b;
+            --RJ-bg-surface: #141416;
+            --RJ-white: #ffffff;
+            --RJ-text-main: #ffffff; 
+            --RJ-text-muted: #d4d4d8; 
+            --RJ-border: rgba(197, 160, 89, 0.2);
+            --RJ-gradient-gold: linear-gradient(135deg, #c5a059 0%, #8e6d2f 100%);
+        }
+
+        /* Smooth Scroll with Offset for Header */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Offset for the fixed navbar */
+        }
+
+        body {
+            background-color: var(--RJ-bg-depth);
+            color: var(--RJ-white); 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .RJ-font-serif {
+            font-family: 'Marcellus', serif;
+            letter-spacing: 1px;
+            color: var(--RJ-white);
+        }
+
+        div, p, span, label {
+            color: var(--RJ-white);
+        }
+
+        /* --- Custom UI Components --- */
+        .RJ-navbar {
+            background: rgba(10, 10, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--RJ-border);
+            padding: 15px 0;
+            z-index: 1100;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-toggler {
+            padding: 10px;
+            border: 1px solid var(--RJ-border);
+            border-radius: 0;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+            border-color: var(--RJ-gold);
+        }
+
+        .RJ-text-gold {
+            background: var(--RJ-gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .RJ-btn-gold {
+            background: var(--RJ-gradient-gold);
+            color: #000 !important;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 0;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .RJ-btn-gold:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .RJ-btn-gold:disabled {
+            filter: grayscale(1);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* --- Sections --- */
+        .RJ-section { padding: 100px 0; }
+        .RJ-bg-alt { background-color: var(--RJ-bg-surface); }
+
+        /* --- Hero --- */
+        .RJ-hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(10,10,11,0.75), rgba(10,10,11,0.75)), 
+                        url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* --- Timer --- */
+        .RJ-timer-display {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .RJ-timer-val {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 200;
+            display: block;
+            color: var(--RJ-gold);
+            font-family: 'Marcellus', serif;
+        }
+
+        .RJ-timer-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--RJ-text-muted);
+        }
+
+        /* --- About Section Specifics --- */
+        .RJ-about-badge {
+            border: 1px solid var(--RJ-gold);
+            padding: 40px;
+            position: relative;
+        }
+        .RJ-about-badge::after {
+            content: "EST 2018";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--RJ-bg-depth);
+            padding: 0 10px;
+            color: var(--RJ-gold);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- Chief Guest Card --- */
+        .RJ-guest-frame {
+            position: relative;
+            padding: 20px;
+            border: 1px solid var(--RJ-border);
+        }
+        .RJ-guest-img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+        .RJ-guest-frame:hover .RJ-guest-img {
+            filter: grayscale(0%);
+        }
+        .RJ-guest-tag {
+            position: absolute;
+            bottom: 40px;
+            left: -10px;
+            background: var(--RJ-gradient-gold);
+            padding: 10px 20px;
+            color: #000 !important;
+            font-weight: 800;
+            transform: rotate(-2deg);
+            font-size: 0.9rem;
+        }
+
+        /* --- Legacy/Schedule --- */
+        .RJ-legacy-card {
+            background: var(--RJ-bg-surface);
+            border: 1px solid var(--RJ-border);
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        .RJ-legacy-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            filter: sepia(10%) contrast(1.1);
+            transition: 0.6s;
+        }
+        .RJ-schedule-item {
+            display: flex;
+            border-bottom: 1px solid var(--RJ-border);
+            padding: 25px 0;
+            align-items: center;
+        }
+        .RJ-schedule-time {
+            width: 120px;
+            color: var(--RJ-gold);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* --- Forms --- */
+        .RJ-form-card {
+            background: var(--RJ-bg-surface);
+            border: 1px solid var(--RJ-border);
+            padding: 30px;
+        }
+        @media (min-width: 768px) {
+            .RJ-form-card { padding: 50px; }
+        }
+
+        .RJ-input {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 1px solid var(--RJ-border) !important;
+            border-radius: 0 !important;
+            color: white !important;
+            padding: 15px 0 !important;
+            margin-bottom: 30px;
+        }
+        .RJ-input:focus {
+            box-shadow: none;
+            border-color: var(--RJ-gold) !important;
+        }
+
+        .RJ-check-wrapper {
+            cursor: pointer;
+            padding: 20px;
+            border: 1px solid var(--RJ-border);
+            margin-bottom: 10px;
+            transition: 0.3s;
+            height: 100%;
+        }
+        .RJ-check-wrapper.active {
+            border-color: var(--RJ-gold);
+            background: rgba(197, 160, 89, 0.1);
+        }
+
+        .RJ-reveal { opacity: 0; transform: translateY(30px); }
+
+        .text-white { color: #ffffff !important; }
+        .text-muted { color: var(--RJ-text-muted) !important; }
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: var(--RJ-bg-surface);
+                margin-top: 15px;
+                padding: 20px;
+                border: 1px solid var(--RJ-border);
+            }
+            .nav-link {
+                padding: 15px 0 !important;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            .nav-item:last-child .nav-link { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top RJ-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#RJ-hero">
+                <span class="h4 mb-0 fw-bold text-white">RAGHAV<span class="RJ-text-gold">EVENTS</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#RJ-nav" aria-controls="RJ-nav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="RJ-nav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link px-lg-4 text-uppercase small ls-2 text-white" href="#RJ-hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-4 text-uppercase small ls-2 text-white" href="#RJ-about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-4 text-uppercase small ls-2 text-white" href="#RJ-guest">Guest</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-4 text-uppercase small ls-2 text-white" href="#RJ-schedule">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-4 text-uppercase small ls-2 text-white" href="#RJ-register">Tickets</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="RJ-hero" class="RJ-hero">
+        <div class="container">
+            <div class="RJ-reveal">
+                <span class="RJ-text-gold fw-bold ls-3 text-uppercase small d-block mb-3">Est. 2018 | Junagadh, Gujarat</span>
+                <h1 class="display-3 mb-4 text-white fw-bold">THE GRAND <br>SAURASHTRA <span class="RJ-text-gold">FESTIVAL</span></h1>
+                
+                <div class="RJ-timer-display">
+                    <div class="RJ-timer-unit"><span id="days" class="RJ-timer-val">00</span><span class="RJ-timer-label text-muted">Days</span></div>
+                    <div class="RJ-timer-unit"><span id="hours" class="RJ-timer-val">00</span><span class="RJ-timer-label text-muted">Hours</span></div>
+                    <div class="RJ-timer-unit"><span id="mins" class="RJ-timer-val">00</span><span class="RJ-timer-label text-muted">Mins</span></div>
+                    <div class="RJ-timer-unit"><span id="secs" class="RJ-timer-val">00</span><span class="RJ-timer-label text-muted">Secs</span></div>
+                </div>
+
+                <div class="mt-5">
+                    <a href="#RJ-register" class="RJ-btn-gold">Secure Your Invite</a>
+                    <p class="mt-4 small text-white opacity-75">Vanzari Vadi Ground • 15th June 2025</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Us Section -->
+    <section id="RJ-about" class="RJ-section">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 RJ-reveal">
+                    <div class="RJ-about-badge">
+                        <h2 class="display-5 mb-4 text-white">CRAFTING <span class="RJ-text-gold">UNFORGETTABLE</span> MOMENTS</h2>
+                        <p class="text-white mb-4">Founded in the heart of Junagadh, RaghavEvents began as a small vision to bring world-class entertainment to the historic lands of Saurashtra. Over the last 7 years, we have evolved from organizing intimate gatherings to hosting massive stadium concerts.</p>
+                        <p class="text-white opacity-75">Our mission is simple: To bridge the gap between local talent and global production standards. We don't just organize events; we curate emotions, ensuring every beat, light, and cheer stays etched in your memory forever.</p>
+                        <div class="mt-4 pt-3 border-top border-secondary">
+                            <div class="row">
+                                <div class="col-4">
+                                    <h3 class="RJ-text-gold mb-0">50+</h3>
+                                    <small class="text-muted">Events Done</small>
+                                </div>
+                                <div class="col-4">
+                                    <h3 class="RJ-text-gold mb-0">100K</h3>
+                                    <small class="text-muted">Happy Souls</small>
+                                </div>
+                                <div class="col-4">
+                                    <h3 class="RJ-text-gold mb-0">10+</h3>
+                                    <small class="text-muted">Cities Reached</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 RJ-reveal">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <img src="https://images.unsplash.com/photo-1514525253344-f85653b7419c?q=80&w=1000&auto=format&fit=crop" class="img-fluid border border-secondary" alt="Concert Crowd">
+                        </div>
+                        <div class="col-6 mt-lg-5">
+                            <img src="https://images.unsplash.com/photo-1459749411177-042180ce673c?q=80&w=1000&auto=format&fit=crop" class="img-fluid border border-secondary" alt="Stage Production">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chief Guest & Event Info Section -->
+    <section id="RJ-guest" class="RJ-section RJ-bg-alt">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 RJ-reveal order-lg-2">
+                    <div class="RJ-guest-frame">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1000&auto=format&fit=crop" class="RJ-guest-img" alt="Chief Guest Placeholder">
+                        <div class="RJ-guest-tag">CHIEF GUEST: MYSTERY ICON</div>
+                    </div>
+                </div>
+                <div class="col-lg-7 RJ-reveal order-lg-1">
+                    <h2 class="display-5 text-white mb-4">THE <span class="RJ-text-gold">HEADLINE</span> ATTRACTION</h2>
+                    <p class="lead text-white mb-5">This year, we are elevating the experience with a secret Chief Guest—a National Award-winning musical sensation whose voice has defined a decade of Bollywood hits.</p>
+                    
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-4 border border-secondary h-100">
+                                <h5 class="RJ-text-gold mb-3">4K DOLBY AUDIO</h5>
+                                <p class="small text-white opacity-75">Experience sound like never before with our custom-tuned L-Acoustics K1 sound system, designed for outdoor stadium clarity.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 border border-secondary h-100">
+                                <h5 class="RJ-text-gold mb-3">DYNAMIC LASER SHOW</h5>
+                                <p class="small text-white opacity-75">A 30-minute choreographed laser and pyrotechnic display synced to the final performance of the night.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 border border-secondary h-100">
+                                <h5 class="RJ-text-gold mb-3">ARTIST MEET & GREET</h5>
+                                <p class="small text-white opacity-75">VIP Pass holders get a 10-minute exclusive backstage access to meet the chief guest and local performers.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 border border-secondary h-100">
+                                <h5 class="RJ-text-gold mb-3">LIVE DRONE STREAM</h5>
+                                <p class="small text-white opacity-75">High-definition drone footage will be streamed live to 4 massive LED walls across the Vanzari Vadi ground.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy Section -->
+    <section id="RJ-legacy" class="RJ-section">
+        <div class="container">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-8 RJ-reveal">
+                    <h2 class="display-5 text-white">OUR <span class="RJ-text-gold">HISTORIC</span> CHAPTERS</h2>
+                    <p class="text-white lead">RaghavEvents has a track record of redefining entertainment in Junagadh.</p>
+                </div>
+            </div>
+
+            <div class="row g-5">
+                <div class="col-lg-7 RJ-reveal">
+                    <div class="RJ-legacy-card h-100">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMAqqobXZmnYXT_MX6_rIeY0oeY_MTK_L12Q&s" alt="Pawandeep at DSU" class="RJ-legacy-img">
+                        <div class="p-4 border-top border-warning">
+                            <h3 class="RJ-text-gold">THE DSU TAKEOVER</h3>
+                            <p class="mb-4 text-white">Our most celebrated event at Dr. Subhash University (DSU). A night where 20,000+ souls witnessed the soulful voice of Pawandeep Rajan.</p>
+                            <div class="row text-center border-top border-secondary pt-3 mt-3">
+                                <div class="col-4 border-end border-secondary">
+                                    <h5 class="mb-0 text-white">20K+</h5>
+                                    <small class="text-muted">Attendees</small>
+                                </div>
+                                <div class="col-4 border-end border-secondary">
+                                    <h5 class="mb-0 text-white">DSU</h5>
+                                    <small class="text-muted">Venue</small>
+                                </div>
+                                <div class="col-4">
+                                    <h5 class="mb-0 text-white">04</h5>
+                                    <small class="text-muted">Hours Live</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="RJ-reveal mb-4">
+                        <div class="p-4 RJ-bg-alt border border-secondary">
+                            <h4 class="RJ-text-gold mb-3">Neon Night '23</h4>
+                            <p class="small text-white">A laser-fueled electronic music festival at the Girnar Foothills.</p>
+                        </div>
+                    </div>
+                    <div class="RJ-reveal mb-4">
+                        <div class="p-4 RJ-bg-alt border border-secondary">
+                            <h4 class="RJ-text-gold mb-3">Cultural Heritage Gala</h4>
+                            <p class="small text-white">Honoring Junagadh's roots with a fusion of folk and contemporary music.</p>
+                        </div>
+                    </div>
+                    <div class="RJ-reveal">
+                        <div class="p-4 RJ-bg-alt border border-secondary">
+                            <h4 class="RJ-text-gold mb-3">Tech-Con DSU</h4>
+                            <p class="small text-white">Organizing the biggest tech symposiums at Dr. Subhash University annually.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="RJ-schedule" class="RJ-section RJ-bg-alt">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 RJ-reveal">
+                    <h2 class="display-5 mb-4 text-white">EVENT <span class="RJ-text-gold">JOURNEY</span></h2>
+                    <p class="text-white">A meticulously curated timeline of the upcoming Rock Festival.</p>
+                    <div class="RJ-map-container mt-5">
+                        <h6 class="text-muted mb-3 text-uppercase ls-1">Venue Map Preview</h6>
+                        <svg width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#c5a059" stroke-width="2">
+                            <rect x="10" y="10" width="80" height="80" rx="4"/>
+                            <circle cx="50" cy="80" r="5" fill="#c5a059"/>
+                            <path d="M20 20 L80 20 L80 60 L20 60 Z" opacity="0.3"/>
+                            <text x="50" y="45" fill="#fff" font-size="6" text-anchor="middle">STAGE AREA</text>
+                        </svg>
+                        <p class="small mt-3 mb-0 text-white opacity-75">Vanzari Vadi Ground Plan</p>
+                    </div>
+                </div>
+                <div class="col-lg-8 RJ-reveal">
+                    <div class="RJ-schedule-item">
+                        <div class="RJ-schedule-time">04:00 PM</div>
+                        <div>
+                            <h5 class="mb-1 text-white">Gate Opening</h5>
+                            <p class="small text-white opacity-75 mb-0">Exclusive welcome for VIP & Early Bird pass holders.</p>
+                        </div>
+                    </div>
+                    <div class="RJ-schedule-item">
+                        <div class="RJ-schedule-time">05:30 PM</div>
+                        <div>
+                            <h5 class="mb-1 text-white">Opening Act</h5>
+                            <p class="small text-white opacity-75 mb-0">Junagadh's finest indie rock bands take the stage.</p>
+                        </div>
+                    </div>
+                    <div class="RJ-schedule-item">
+                        <div class="RJ-schedule-time">07:00 PM</div>
+                        <div>
+                            <h5 class="mb-1 text-white">Sunset Fusion</h5>
+                            <p class="small text-white opacity-75 mb-0">A mix of traditional folk with electronic rock elements.</p>
+                        </div>
+                    </div>
+                    <div class="RJ-schedule-item">
+                        <div class="RJ-schedule-time">08:30 PM</div>
+                        <div>
+                            <h5 class="mb-1 text-gold">HEADLINER SET</h5>
+                            <p class="small text-white opacity-75 mb-0">High-energy performance featuring the secret Chief Guest.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration -->
+    <section id="RJ-register" class="RJ-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="RJ-form-card RJ-reveal">
+                        <div class="text-center mb-5">
+                            <h2 class="mb-3 text-white">REGISTRATION <span class="RJ-text-gold">PORTAL</span></h2>
+                            <p class="text-white small opacity-75">Register to receive your unique entry QR code.</p>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6">
+                                <label class="small text-white text-uppercase ls-1 opacity-75">Full Name</label>
+                                <input type="text" class="form-control RJ-input" placeholder="Raghav Patel">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="small text-white text-uppercase ls-1 opacity-75">Contact Number</label>
+                                <input type="tel" class="form-control RJ-input" placeholder="+91 00000 00000">
+                            </div>
+                        </div>
+
+                        <label class="small text-white text-uppercase ls-1 d-block mb-3 opacity-75">Preferred Payment</label>
+                        <div class="row g-3 mb-5">
+                            <div class="col-md-6">
+                                <div class="RJ-check-wrapper active" id="pay-online" onclick="RJ_App.setPay('online')">
+                                    <div class="fw-bold mb-1 text-white">ONLINE</div>
+                                    <div class="x-small text-gold" style="font-size: 0.65rem;">INSTANT CONFIRMATION</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="RJ-check-wrapper" id="pay-offline" onclick="RJ_App.setPay('offline')">
+                                    <div class="fw-bold mb-1 text-white">OFFLINE</div>
+                                    <div class="x-small text-white opacity-50" style="font-size: 0.65rem;">CASH AT VENUE</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-5">
+                            <input class="form-check-input" type="checkbox" id="terms" onchange="RJ_App.toggleBtn()">
+                            <label class="form-check-label small text-white ms-2" for="terms">
+                                I accept the <a href="#" class="text-gold" target="_blank">Rules & Regulations</a>.
+                            </label>
+                        </div>
+
+                        <button id="reg-btn" class="RJ-btn-gold w-100 py-3" disabled onclick="RJ_App.submit()">
+                            Complete Reservation
+                        </button>
+                        <div id="btn-hint" class="text-center mt-3 x-small text-danger">Please accept terms to continue</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5 border-top border-secondary text-center">
+        <div class="container">
+            <h4 class="mb-4 text-white">RAGHAV<span class="RJ-text-gold">EVENTS</span></h4>
+            <div class="mb-4 d-flex justify-content-center flex-wrap gap-4">
+                <a href="#" class="text-white small text-decoration-none opacity-75">Privacy Policy</a>
+                <a href="#" class="text-white small text-decoration-none opacity-75">Terms of Service</a>
+                <a href="#" class="text-white small text-decoration-none opacity-75">Contact Us</a>
+            </div>
+            <p class="x-small text-white opacity-50">&copy; 2025 RaghavEvents Junagadh.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        const RJ_App = {
+            payMethod: 'online',
+
+            init() {
+                this.initGSAP();
+                this.startCountdown();
+                this.initMobileNav();
+            },
+
+            initMobileNav() {
+                // Auto-close bootstrap mobile menu when a link is clicked
+                const navLinks = document.querySelectorAll('.nav-link');
+                const menuToggle = document.getElementById('RJ-nav');
+                const bsCollapse = new bootstrap.Collapse(menuToggle, {toggle:false});
+                
+                navLinks.forEach((l) => {
+                    l.addEventListener('click', () => { 
+                        if (window.innerWidth < 992) {
+                            bsCollapse.hide(); 
+                        }
+                    });
+                });
+            },
+
+            initGSAP() {
+                gsap.registerPlugin(ScrollTrigger);
+                document.querySelectorAll('.RJ-reveal').forEach(el => {
+                    gsap.to(el, {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 90%",
+                            toggleActions: "play none none none"
+                        },
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power2.out"
+                    });
+                });
+            },
+
+            startCountdown() {
+                const target = new Date();
+                target.setDate(target.getDate() + 3);
+
+                const ticker = () => {
+                    const diff = target - new Date();
+                    if (diff <= 0) return;
+
+                    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').innerText = d.toString().padStart(2, '0');
+                    document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+                    document.getElementById('mins').innerText = m.toString().padStart(2, '0');
+                    document.getElementById('secs').innerText = s.toString().padStart(2, '0');
+                    
+                    requestAnimationFrame(ticker);
+                };
+                ticker();
+            },
+
+            setPay(method) {
+                this.payMethod = method;
+                document.getElementById('pay-online').classList.toggle('active', method === 'online');
+                document.getElementById('pay-offline').classList.toggle('active', method === 'offline');
+            },
+
+            toggleBtn() {
+                const ok = document.getElementById('terms').checked;
+                document.getElementById('reg-btn').disabled = !ok;
+                document.getElementById('btn-hint').style.display = ok ? 'none' : 'block';
+            },
+
+            submit() {
+                alert("Reservation process initiated for " + this.payMethod + " payment.");
+            }
+        };
+
+        window.onload = () => RJ_App.init();
+    </script>
+</body>
+</html>
